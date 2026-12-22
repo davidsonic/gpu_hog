@@ -1,0 +1,16 @@
+[project]
+name = "gpu-hog"
+version = "0.1.0"
+description = "Occupy all GPUs at ~100% utilization until cancelled"
+requires-python = ">=3.10"
+dependencies = ["torch"]
+
+[tool.uv]
+# Use the CUDA 12.6 wheels index so uv installs the GPU build of torch
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
